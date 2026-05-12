@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 async function connectToDB(){
     await mongoose.connect(config.MONGO_URI)
     .then(()=>{
-        console.log("Database is connected successfully");
+        console.log("Database is successfully connected to there application ");
         
     })
 }

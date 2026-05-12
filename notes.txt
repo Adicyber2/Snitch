@@ -1,0 +1,7 @@
+=> indestanding the Problem / feature we have to implemnt 
+=>Break the solution into multiple small tasks
+=>implemnt the most easy part first
+=>Expand 
+
+=>Problem statmeny:- sirf seller product ko create kar sakta hai buyer create nahi kar sakta hai, and single page pe seller ko sabhi created post show honi chahiye 
+

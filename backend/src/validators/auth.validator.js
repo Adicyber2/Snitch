@@ -18,5 +18,17 @@ export const validateRegisterUser = [
     body("isSeller")
         .isBoolean().withMessage("isSeller must be a boolean value"),
 
-    validateRequest
+    
 ];
+
+
+
+
+export const validateLoginUser = [
+    body("email")
+        .isEmail().withMessage("Invalid email format"),
+
+    body("password")
+        .notEmpty().withMessage("Password is required"),
+    
+]

@@ -61,3 +61,33 @@ export const register=async (req,res)=>{
         
     }
 }
+
+
+export const login = async (req,res)=>{
+
+    const {email,password} = req.body
+
+    const user = await userModel.findOne({email})
+
+    if(!user){
+        return res.status(400).josn({message:"Invalid email or Password"})
+    }
+
+    const isMatch = await user.comparePassword(password)
+
+    if(!isMatch){
+        return res.status(400).josn({message:"Invalid email or password"})
+    }
+
+    await sendTokenResponse(user,res,"User logged in successfully")
+
+}
+
+
+export const googleCallBack = async(req,res)=>{
+
+    console.log(req.user)
+
+    res.redirect("http://localhost:5173/")
+}
+
