@@ -31,10 +31,6 @@ const productSchema=new mongoose.Schema({
         url:{
             type:String,
             requiredd:true
-        },
-        alt:{
-            type:String,
-            required:true
         }
     }
     ]

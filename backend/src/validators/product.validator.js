@@ -1,4 +1,4 @@
-import {body,validateRequest, validationResult} from "express-validator"
+import {body, validationResult} from "express-validator"
 
 function validateRequest(req,res,next){
 
@@ -16,5 +16,5 @@ export const createProductValidator = [
     body("discription").notEmpty().withMessage("Description is required"),
     body("priceAmount").isNumeric().withMessage("price amount must be number"),
     body("priceCurrency").notEmpty().withMessage("price currency is required"),
-    validateRequest
+    
 ]

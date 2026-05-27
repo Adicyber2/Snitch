@@ -9,8 +9,12 @@ const client = new ImageKit({
 export async function uploadefile({buffer,fileName,folder = "snitch"}){
 
     const result = await client.files.upload({
-        file:await Imagekit.toFile(buffer),
+        file:await ImageKit.toFile(buffer),
         fileName,
         folder
     })
+
+    return result
+    console.log(result);
+    
 }
