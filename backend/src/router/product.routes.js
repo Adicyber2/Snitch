@@ -1,6 +1,6 @@
 import express from "express"
 import { authenticateSeller } from "../middlewares/auth.middleware.js"
-import { createProduct, getAllProducts, getSellerProducts,getProductDetails } from "../controller/product.controller.js"
+import { createProduct, getAllProducts, getSellerProducts, getProductDetails, addProductVarient,updateVariantStock } from "../controller/product.controller.js"
 import { createProductValidator } from "../validators/product.validator.js"
 import multer from "multer"
 
@@ -39,5 +39,8 @@ router.get("/",getAllProducts)
 
 
 router.get("/detail/:id",getProductDetails)
+
+router.post("/:productId/variants", authenticateSeller, upload.array("images", 7), addProductVarient)
+router.put("/:productId/variants/:variantId/stock", authenticateSeller, updateVariantStock)
 
 export default router
